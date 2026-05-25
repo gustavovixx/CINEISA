@@ -1,0 +1,242 @@
+/* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #020617;
+    color: #f8fafc;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+}
+
+/* NAVBAR SUPERIOR */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-logo {
+    color: #dc2626;
+    font-size: 28px;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #ef4444, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.icon-btn {
+    background: #0f172a;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CONTENEDOR DE VIDEO */
+.main-content {
+    padding: 16px;
+}
+
+.player-container {
+    background-color: #0f172a;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(30, 41, 59, 0.5);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.video-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-info {
+    padding: 16px;
+}
+
+.badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.badge-hd {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.badge-year {
+    background-color: #1e293b;
+    color: #94a3b8;
+}
+
+.video-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.video-description {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+/* LISTA DE PELÍCULAS (CARRUSEL) */
+.carousel-section {
+    margin-top: 24px;
+}
+
+.section-header {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.icon-fire {
+    color: #f59e0b;
+    font-size: 18px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.movie-card {
+    min-width: 135px;
+    width: 135px;
+    scroll-snap-align: start;
+    cursor: pointer;
+}
+
+.card-poster {
+    aspect-ratio: 2 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #0f172a;
+    border: 1px solid #1e293b;
+    transition: transform 0.1s ease;
+}
+
+.movie-card:active .card-poster {
+    transform: scale(0.95);
+}
+
+.card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: rgba(2, 6, 23, 0.95);
+    border-top: 1px solid #1e293b;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 100%;
+}
+
+.nav-label {
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.nav-item.active {
+    color: #ef4444;
+}
+
+/* ======================================================================= */
+/* ⚡ ESTILO DE DISEÑO DE LOS SUBTÍTULOS (ESTILO NETFLIX / ANDROID)        */
+/* ======================================================================= */
+video::cue {
+    background-color: rgba(0, 0, 0, 0.75); /* Fondo oscuro semitransparente detras de las letras */
+    color: #ffffff;                       /* Color de las letras */
+    font-size: 16px;                      /* Tamaño ideal para pantallas moviles */
+    font-weight: 600;
+    font-family: sans-serif;
+}
